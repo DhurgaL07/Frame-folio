@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High-Tech Eye Scanning</title>
+<style>
+:root {
+  --bg: #02040b;
+  --iris1: #00e0ff;
+  --iris2: #7c3aed;
+  --laser: #00fff2;
+}
+
+/* Global page styling */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #0a0f2a 0%, #010208 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  perspective: 1000px;
+  color: #a8b2d1;
+}
+
+/* Container */
+.eye-scan {
+  width: 350px;
+  height: 350px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: rotateX(8deg) rotateY(-8deg) translateY(0); }
+  50% { transform: rotateX(4deg) rotateY(8deg) translateY(-8px); }
+  100% { transform: rotateX(8deg) rotateY(-8deg) translateY(0); }
+}
+
+/* The outer eye frame */
+.eye-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  box-shadow:
+    0 0 40px rgba(0,224,255,0.15),
+    inset 0 0 30px rgba(124,58,237,0.2);
+}
+
+/* The iris */
+.iris {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--iris1) 0%, var(--iris2) 40%, #000 100%);
+  box-shadow: 0 0 40px rgba(0,224,255,0.2);
+  overflow: hidden;
+}
+
+/* The pupil */
+.pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 10px rgba(0,224,255,0.4);
+  z-index: 3;
+}
+
+/* Rotating rings around iris */
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed rgba(0,224,255,0.3);
+  animation: spin 8s linear infinite;
+  z-index: 1;
+}
+
+.ring2 {
+  width: 300px;
+  height: 300px;
+  border: 2px dotted rgba(124,58,237,0.25);
+  animation: spin 12s linear infinite reverse;
+  z-index: 0;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Scanning laser line */
+.laser {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--laser), transparent);
+  transform: translateX(-50%);
+  animation: sweep 2.5s ease-in-out infinite;
+  box-shadow: 0 0 15px var(--laser), 0 0 40px var(--laser);
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateX(-50%) translateY(100%); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+}
+
+/* Status text */
+.status {
+  position: absolute;
+  width: 100%;
+  bottom: -40px;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--laser);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.4; }
+}
+</style>
+</head>
+<body>
+
+<div class="eye-scan" id="eye">
+  <div class="eye-frame"></div>
+  <div class="ring"></div>
+  <div class="ring ring2"></div>
+  <div class="iris">
+    <div class="pupil"></div>
+  </div>
+  <div class="laser"></div>
+  <div class="status">SCANNING EYE...</div>
+</div>
+
+<script>
+// JavaScript for subtle parallax effect
+const eye = document.getElementById('eye');
+document.addEventListener('mousemove', e => {
+  const x = (window.innerWidth / 2 - e.clientX) / 40;
+  const y = (window.innerHeight / 2 - e.clientY) / 40;
+  eye.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
+});
+
+// Optional: simulate scan completion after few seconds
+setTimeout(() => {
+  document.querySelector('.status').textContent = 'ACCESS GRANTED';
+  document.querySelector('.status').style.color = '#00ff88';
+}, 7000);
+</script>
+
+</body>
+</html>
